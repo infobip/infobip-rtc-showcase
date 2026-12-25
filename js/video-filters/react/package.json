@@ -7,39 +7,29 @@
     "url": "https://github.com/infobip/infobip-rtc-showcase.git"
   },
   "private": true,
-  "main": "app.js",
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "proxy": "http://localhost:8080",
   "scripts": {
-    "start": "cross-env PORT=8020 react-scripts start"
+    "start": "vite",
+    "build": "vite build"
   },
   "dependencies": {
     "axios": "^1.20.0",
     "infobip-rtc": "2.7.35",
     "infobip-rtc-extensions": "1.2.5",
-    "react": "^16.8.6",
-    "react-dom": "^16.8.6",
-    "react-router-dom": "^4.3.1",
-    "react-scripts": "5.0.0"
-  },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "react": "^16.14.0",
+    "react-dom": "^16.14.0",
+    "react-router-dom": "^4.3.1"
   },
   "devDependencies": {
-    "cross-env": "^5.2.0"
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5"
+  },
+  "overrides": {
+    "bowser": "^2.15.0",
+    "infobip-rtc-extensions": {
+      "infobip-rtc": "$infobip-rtc"
+    }
   }
 }

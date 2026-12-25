@@ -1,15 +1,12 @@
 package com.infobip.rtc.calls.showcase.util;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.infobip.rtc.calls.showcase.model.EventType;
-import jakarta.annotation.Nullable;
-import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-@Slf4j
 public class EventUtils {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 

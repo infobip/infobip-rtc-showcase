@@ -6,62 +6,57 @@ import com.infobip.rtc.calls.showcase.model.PropagationOptions;
 import com.infobip.rtc.calls.showcase.model.WebrtcEndpoint;
 import com.infobip.rtc.calls.showcase.model.requests.*;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.Collections;
 import java.util.Map;
 
 @Service
-@Slf4j
 @RequiredArgsConstructor
 public class ActionServiceImpl implements ActionService {
     private static final long MAX_DURATION = 600;
     private static final String FROM = "Customer";
-    @Value("http://${infobip.api-host}")
-    private String baseUrl;
-
-    private final RestTemplate restTemplate;
-    private final HttpHeaders httpHeaders;
+    private final RestClient restClient;
 
     @Override
     public void answer(String callId) {
-        var request = new HttpEntity<>(Collections.emptyMap(), httpHeaders);
-        restTemplate.postForLocation(String.format("%s/calls/1/calls/%s/answer", baseUrl, callId), request);
+        post("/calls/1/calls/{callId}/answer", Collections.emptyMap(), callId);
     }
 
     @Override
     public void say(String callId, String text, String languageCode) {
-        var request = new HttpEntity<>(sayRequest(text, languageCode), httpHeaders);
-        restTemplate.postForLocation(String.format("%s/calls/1/calls/%s/say", baseUrl, callId), request);
+        post("/calls/1/calls/{callId}/say", sayRequest(text, languageCode), callId);
     }
 
     @Override
     public void createDialog(String callId, String phoneNumber) {
-        var request = new HttpEntity<>(createDialogRequest(callId, phoneNumber), httpHeaders);
-        restTemplate.postForLocation(String.format("%s/calls/1/dialogs", baseUrl), request);
+        post("/calls/1/dialogs", createDialogRequest(callId, phoneNumber));
     }
 
     @Override
     public void hangupCall(String callId) {
-        var request = new HttpEntity<>(Collections.emptyMap(), httpHeaders);
-        restTemplate.postForLocation(String.format("%s/calls/1/calls/%s/hangup", baseUrl, callId), request);
+        post("/calls/1/calls/{callId}/hangup", Collections.emptyMap(), callId);
     }
 
     @Override
     public void hangupConference(String conferenceId) {
-        var request = new HttpEntity<>(Collections.emptyMap(), httpHeaders);
-        restTemplate.postForLocation(String.format("%s/calls/1/conferences/%s/hangup", baseUrl, conferenceId), request);
+        post("/calls/1/conferences/{conferenceId}/hangup", Collections.emptyMap(), conferenceId);
     }
 
     @Override
     public void connectWithNewCall(String callId, String identity) {
-        var request = new HttpEntity<>(connectWithNewCallRequest(identity, callId), httpHeaders);
-        restTemplate.postForLocation(String.format("%s/calls/1/calls/%s/connect", baseUrl, callId), request);
+        post("/calls/1/calls/{callId}/connect", connectWithNewCallRequest(identity, callId), callId);
+    }
+
+    private void post(String path, Object body, Object... pathVariables) {
+        restClient.post()
+                .uri(path, pathVariables)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(body)
+                .retrieve()
+                .toBodilessEntity();
     }
 
     private SayRequest sayRequest(String text, String languageCode) {
